@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mini Social</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script>
+      function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+          const cookies = document.cookie.split(';');
+          for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+              cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+              break;
+            }
+          }
+        }
+        return cookieValue;
+      }
+      const csrftoken = getCookie('csrftoken');
+
+      async function toggleLike(postId, btn) {
+        const resp = await fetch(`/toggle-like/${postId}/`, {method: 'POST', headers: {'X-CSRFToken': csrftoken}})
+        const data = await resp.json();
+        if (data.liked) btn.innerText = `♥ ${data.likes_count}`; else btn.innerText = `♡ ${data.likes_count}`;
+      }
+
+      async function toggleFollow(username, btn) {
+        const resp = await fetch(`/toggle-follow/${username}/`, {method: 'POST', headers: {'X-CSRFToken': csrftoken}})
+        const data = await resp.json();
+        btn.innerText = data.following ? `Following (${data.followers_count})` : `Follow (${data.followers_count})`;
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div style="display:flex;align-items:center;gap:12px">
+        <h1><a href="/">Mini Social</a></h1>
+      </div>
+      <nav>
+        {% if user.is_authenticated %}
+          <div class="user-info">
+            <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+            <span class="username">{{ user.username }}</span>
+            <form id="logout-form" method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}
+              <button type="submit" class="btn small">Logout</button>
+            </form>
+          </div>
+        {% else %}
+          <a class="btn small" href="/accounts/login/">Login</a>
+          <a class="btn small" href="/signup/">Sign up</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main>
+      <div class="container">
+        <div class="site-grid">
+          <div>
+            {% block content %}{% endblock %}
+          </div>
+          <aside class="sidebar">
+            <h3>Explore</h3>
+            {% if user.is_authenticated %}
+              <p><a href="{% url 'profile' user.username %}">Your profile</a></p>
+            {% else %}
+              <p><a href="/signup/">Create account</a></p>
+            {% endif %}
+            <hr />
+            <p>Demo users: <strong>demo</strong></p>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Minimal demo social app.</p>
+    </footer>
+  </body>
+</html>

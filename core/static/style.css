@@ -1,0 +1,41 @@
+body { font-family: Inter, Arial, sans-serif; margin: 0; padding: 0; background:#f5f7fb }
+header { background: #1f2937; color: #fff; padding: 1rem; display:flex; justify-content:space-between; align-items:center }
+header a { color: #fff; text-decoration: none }
+.container { width: 860px; max-width: calc(100% - 32px) }
+.site-grid { display: grid; grid-template-columns: 1fr 320px; gap: 20px }
+.create { background:#fff; padding:1rem; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,0.08); margin-bottom:1rem }
+.post { background:#fff; padding:1rem; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,0.08); margin-bottom:1rem }
+.post-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem }
+.post-image img { max-width:100%; height:auto; border-radius:6px; margin-bottom:0.5rem }
+.post-content { margin:0.5rem 0 }
+.actions { display:flex; gap:1rem; align-items:center }
+.btn { background:#2563eb; color:#fff; border:none; padding:0.5rem 0.75rem; border-radius:6px }
+.like-btn { background:transparent; border:none; font-size:1rem; cursor:pointer }
+button { cursor: pointer }
+
+/* Sidebar */
+.sidebar { background:#fff; padding:1rem; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,0.06) }
+
+/* Forms */
+form .field { margin-bottom:0.6rem }
+input[type="text"], input[type="email"], input[type="password"], textarea, input[type="file"] {
+	width:100%; padding:0.5rem; border:1px solid #e5e7eb; border-radius:6px; box-sizing:border-box; background:#fff
+}
+label { font-size:0.9rem; color:#111827 }
+
+/* Header styling */
+header h1 { margin:0; font-size:1.1rem }
+header nav a { margin-left:0.75rem; color:#e5e7eb }
+
+/* Responsive */
+@media (max-width: 900px) {
+	.site-grid { grid-template-columns: 1fr }
+	.container { padding:0 12px }
+}
+
+/* Header user */
+.user-info { display:flex; align-items:center; gap:8px }
+.avatar { width:36px; height:36px; border-radius:50%; background:#111827; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700 }
+.username { color:#e5e7eb; font-weight:600 }
+.btn.small { background:transparent; color:#e5e7eb; border:1px solid rgba(229,231,235,0.12); padding:6px 8px; border-radius:6px }
+.btn.small:hover { background:rgba(255,255,255,0.03) }

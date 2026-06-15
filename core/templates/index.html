@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="create">
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'create_post' %}" enctype="multipart/form-data">{% csrf_token %}
+        <div class="field">{{ post_form.content }}</div>
+        <div class="field">{{ post_form.image }}</div>
+        <button type="submit" class="btn">Post</button>
+      </form>
+    {% else %}
+      <p><a href="/accounts/login/">Login</a> to post.</p>
+    {% endif %}
+  </section>
+
+  <section class="feed">
+    {% for post in posts %}
+      <article class="post">
+        <div class="post-header">
+          <a href="{% url 'profile' post.author.username %}">{{ post.author.username }}</a>
+          <small>{{ post.created_at }}</small>
+        </div>
+        {% if post.image %}
+          <div class="post-image"><img src="{{ post.image.url }}" alt="post image"></div>
+        {% endif %}
+        <p class="post-content">{{ post.content|linebreaksbr }}</p>
+        <div class="actions">
+          <a href="{% url 'post_detail' post.id %}">Comments ({{ post.comments.count }})</a>
+          {% if user.is_authenticated %}
+            <button onclick="toggleLike({{ post.id }}, this);" class="like-btn">{% if post.likes.count %}♥ {{ post.likes.count }}{% else %}♡ 0{% endif %}</button>
+          {% else %}
+            <span>Likes: {{ post.likes.count }}</span>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <p>No posts yet.</p>
+    {% endfor %}
+  </section>
+
+{% endblock %}
